@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import SubscribeForm from './SubscribeForm'
 import { isSubscribed, markPopupDismissed, popupDismissed } from '../lib/storage'
 
-const DELAY_MS = 60_000 // the pop-up opens after one minute on the page
+const DELAY_MS = 20_000 // the pop-up opens after one minute on the page
 
 export default function SubscribeModal() {
   const [open, setOpen] = useState(false)
