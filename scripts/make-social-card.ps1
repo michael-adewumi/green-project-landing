@@ -1,0 +1,22 @@
+Add-Type -AssemblyName System.Drawing
+$bitmap = [System.Drawing.Bitmap]::new(1200, 630)
+$graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+$graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#0e251c'))
+$accent = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#f4b63f'))
+$light = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#f4f5eb'))
+$muted = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#bfcebf'))
+$small = [System.Drawing.Font]::new('Arial', 22, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$large = [System.Drawing.Font]::new('Arial', 70, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$body = [System.Drawing.Font]::new('Arial', 28, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+$graphics.FillRectangle($accent, 72, 74, 68, 7)
+$graphics.DrawString('THE GREEN PROJECT  /  THE GUIDELIST', $small, $muted, 72, 105)
+$graphics.DrawString('Better ways to run', $large, $light, 68, 190)
+$graphics.DrawString('your stores start here.', $large, $light, 68, 277)
+$graphics.DrawString('Practical technology and automation ideas for retail.', $body, $muted, 72, 411)
+$graphics.DrawString('FREE  /  ONE GUIDE EVERY MONTH', $small, $accent, 72, 510)
+$bitmap.Save((Join-Path (Get-Location) 'public/social-card.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+$graphics.Dispose()
+$bitmap.Dispose()
+$accent.Dispose(); $light.Dispose(); $muted.Dispose(); $small.Dispose(); $large.Dispose(); $body.Dispose()

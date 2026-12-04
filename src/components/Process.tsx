@@ -2,7 +2,7 @@ import { STEPS } from '../data'
 
 export default function Process() {
   return (
-    <section id="process" className="pg px-6 pb-24">
+    <section id="process" className="pg px-4 sm:px-6 pb-16 sm:pb-20 md:pb-24">
       <div className="max-w-[88rem] mx-auto">
         <div className="mb-10 rv">
           <p className="text-black/60 text-sm mb-2">From first call to ongoing support</p>

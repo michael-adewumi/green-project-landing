@@ -60,7 +60,7 @@ export default function SubscribeForm({ variant, onClose }: Props) {
     <div id={modal ? 'pop-box' : undefined}>
       <form
         id={modal ? 'pop-f' : undefined}
-        className={modal ? undefined : 'relative flex flex-wrap gap-3 max-w-lg'}
+        className={modal ? undefined : 'relative flex flex-col sm:flex-row gap-3 max-w-lg'}
         onSubmit={onSubmit}
         noValidate
       >
@@ -74,7 +74,7 @@ export default function SubscribeForm({ variant, onClose }: Props) {
           aria-invalid={error ? true : undefined}
           autoComplete="email"
           required
-          className={modal ? 'pop-in' : `flex-1 min-w-[200px] rounded-full bg-white px-6 py-3.5 text-base border-2 ${error ? 'border-[#ff8a7a]' : 'border-transparent'}`}
+          className={modal ? 'pop-in' : `w-full sm:flex-1 min-w-0 sm:min-w-[200px] rounded-full bg-white px-5 sm:px-6 py-3.5 text-base border-2 ${error ? 'border-[#ff8a7a]' : 'border-transparent'}`}
           style={modal ? undefined : { color: '#14201b' }}
         />
         <input
@@ -90,7 +90,7 @@ export default function SubscribeForm({ variant, onClose }: Props) {
         <button
           type="submit"
           disabled={sending}
-          className={modal ? 'pop-btn' : 'bg-[#f4b63f] text-black text-base font-medium px-8 py-3.5 rounded-full hover:bg-[#ffc95a] transition-colors duration-200 disabled:opacity-60'}
+          className={modal ? 'pop-btn' : 'w-full sm:w-auto min-h-12 bg-[#f4b63f] text-black text-base font-medium px-8 py-3.5 rounded-full hover:bg-[#ffc95a] transition-colors duration-200 disabled:opacity-60'}
           style={modal ? undefined : { color: '#1b1503' }}
         >
           {sending ? 'Sending…' : modal ? 'Subscribe to the Guidelist' : 'Subscribe'}

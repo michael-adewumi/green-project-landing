@@ -32,7 +32,7 @@ export const SERVICES: Service[] = [
   { title: 'Process automation', text: 'Reducing unnecessary manual work and improving repeatable processes, so your team spends time on what matters.', base: '#e6f4e8', a: '#2fae58', b: '#f4b63f', c: '#b9c2f2' },
   { title: 'Software and tool selection', text: 'Choosing, setting up and using the right solutions for your size and budget, without paying for what you don’t need.', base: '#fdf0d2', a: '#f4b63f', b: '#2fae58', c: '#f6c6b8' },
   { title: 'Data, reporting and dashboards', text: 'Making your information easier to organise, interpret and act on, so decisions rest on clear numbers.', base: '#e4e8fb', a: '#8e9cf0', b: '#2fae58', c: '#f4b63f' },
-  { title: 'Digital transformation', text: 'Helping small and mid-sized businesses adopt more effective systems, one practical step at a time.', base: '#fbe6df', a: '#e07a5f', b: '#f4b63f', c: '#2fae58' },
+  { title: 'Digital transformation', text: 'Helping businesses adopt more effective systems across their operations, one practical step at a time.', base: '#fbe6df', a: '#e07a5f', b: '#f4b63f', c: '#2fae58' },
   { title: 'Technology advisory and IT support', text: 'Practical guidance and technical assistance, so you have someone to call when something isn’t working.', base: '#dff3e4', a: '#2fae58', b: '#8e9cf0', c: '#f4b63f' },
 ]
 
@@ -45,9 +45,9 @@ export const STEPS = [
 ]
 
 export const SAMPLE_ISSUE = [
-  { title: 'Stop chasing invoices by hand', text: 'Set up automatic payment reminders in one afternoon.', bg: '#bfe8cc' },
-  { title: 'Choosing software without overpaying', text: 'A checklist to compare tools for your size and budget.', bg: '#dde2f7' },
-  { title: 'Build a one-page sales dashboard', text: 'Turn your spreadsheet into a view you check every Monday.', bg: '#fdecc4' },
+  { title: 'Keep a clearer view of stock', text: 'Simple ways to track inventory and spot gaps sooner.', bg: '#bfe8cc' },
+  { title: 'Choose tools that fit your stores', text: 'Questions to ask before investing in new software.', bg: '#dde2f7' },
+  { title: 'Make sense of sales', text: 'The numbers to review across one store or several locations.', bg: '#fdecc4' },
 ]
 
 export const CONTACT = { email: 'thegreenprojectinc@gmail.com', phone: '08144910018', instagram: '@the_greenprojectinc' }
