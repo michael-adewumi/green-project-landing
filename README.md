@@ -56,9 +56,11 @@ fill in the values, then run `vercel dev`.
 | Page sections | `src/components/*.tsx` |
 | Colours, animation, dark mode | `src/index.css` |
 | Signup logic | `src/components/SubscribeForm.tsx`, `api/subscribe.js` |
-| Pop-up timing (60 seconds) | `src/components/SubscribeModal.tsx` (`DELAY_MS`) |
+| Pop-up timing (10 seconds) | `src/components/SubscribeModal.tsx` (`DELAY_MS`) |
 
 Preview the pop-up instantly by adding `#popup` to the page address.
+
+The production build pre-renders the landing page into `dist/index.html` and hydrates it in the browser. If the public domain changes, update the canonical and social URLs in `index.html`, plus `public/robots.txt` and `public/sitemap.xml`.
 
 ## Notes
 

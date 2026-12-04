@@ -22,3 +22,8 @@ export function toggleTheme() {
   r.setAttribute('data-theme', next)
   try { localStorage.setItem('tgp-theme', next) } catch { /* ignore */ }
 }
+
+/** Open the Guidelist subscribe modal from any call to action. */
+export function openSubscribeModal() {
+  window.dispatchEvent(new Event('tgp:open-subscribe-modal'))
+}

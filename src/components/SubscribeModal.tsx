@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import SubscribeForm from './SubscribeForm'
 import { isSubscribed, markPopupDismissed, popupDismissed } from '../lib/storage'
 
-const DELAY_MS = 20_000 // the pop-up opens after one minute on the page
+const DELAY_MS = 10_000
 
 export default function SubscribeModal() {
   const [open, setOpen] = useState(false)
@@ -11,8 +11,10 @@ export default function SubscribeModal() {
 
   const show = useCallback((force: boolean) => {
     if (!force && (isSubscribed() || popupDismissed())) return
-    prev.current = document.activeElement as HTMLElement | null
-    setOpen(true)
+    setOpen((wasOpen) => {
+      if (!wasOpen) prev.current = document.activeElement as HTMLElement | null
+      return true
+    })
   }, [])
 
   const close = useCallback(() => {
@@ -21,15 +23,17 @@ export default function SubscribeModal() {
     prev.current?.focus?.()
   }, [])
 
-  // Timer: wait a minute, but don't interrupt someone typing in the page form.
+  // Show the modal 10 seconds after the page loads.
   useEffect(() => {
-    let retry: number | undefined
-    const t = window.setTimeout(() => {
-      const a = document.activeElement
-      if (a instanceof HTMLInputElement && a.type === 'email') retry = window.setTimeout(() => show(false), 10_000)
-      else show(false)
-    }, DELAY_MS)
-    return () => { window.clearTimeout(t); window.clearTimeout(retry) }
+    const t = window.setTimeout(() => show(false), DELAY_MS)
+    return () => window.clearTimeout(t)
+  }, [show])
+
+  // Allow the page's Guidelist calls to action to open the modal directly.
+  useEffect(() => {
+    const open = () => show(true)
+    window.addEventListener('tgp:open-subscribe-modal', open)
+    return () => window.removeEventListener('tgp:open-subscribe-modal', open)
   }, [show])
 
   // Preview helper: add #popup to the address to open it straight away.
@@ -44,11 +48,11 @@ export default function SubscribeModal() {
   useEffect(() => {
     if (!open) return
     document.body.style.overflow = 'hidden'
-    const f = window.setTimeout(() => root.current?.querySelector<HTMLInputElement>('input[type=email]')?.focus(), 50)
+    const f = window.setTimeout(() => root.current?.querySelector<HTMLInputElement>('input[type=email]')?.focus(), 10)
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { close(); return }
       if (e.key !== 'Tab' || !root.current) return
-      const els = Array.from(root.current.querySelectorAll<HTMLElement>('button,input[type=email]'))
+      const els = Array.from(root.current.querySelectorAll<HTMLElement>('button:not([disabled]),input[type=email]:not([disabled])'))
       const first = els[0]
       const last = els[els.length - 1]
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
@@ -76,8 +80,8 @@ export default function SubscribeModal() {
       <div className="pop-card">
         <button type="button" className="pop-x" aria-label="Close" onClick={close}>×</button>
         <span className="pop-tag">The monthly Guidelist</span>
-        <h2 id="pop-t">Get one practical tech guide every month</h2>
-        <p>Join the Guidelist from The Green Project: short, plain-language steps to cut manual work, choose better tools and read your numbers with confidence.</p>
+        <h2 id="pop-t">Make running your stores a little simpler.</h2>
+        <p>Get a free monthly guide with practical ways to manage stock, understand sales and reduce manual work.</p>
         <SubscribeForm variant="modal" onClose={close} />
       </div>
     </div>

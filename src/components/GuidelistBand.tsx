@@ -3,23 +3,22 @@ import { SAMPLE_ISSUE } from '../data'
 
 export default function GuidelistBand() {
   return (
-    <section id="guidelist" className="pg px-6 pb-24">
+    <section id="guidelist" className="pg px-4 sm:px-6 pt-12 sm:pt-16 pb-8 sm:pb-12">
       <div className="max-w-[88rem] mx-auto rounded-3xl overflow-hidden relative bg-[#0b2f24] text-white rv">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center p-8 md:p-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center p-5 sm:p-8 md:p-14">
           <div>
             <p className="text-white/60 text-sm mb-2">The monthly Guidelist</p>
             <h2 className="text-4xl md:text-5xl font-medium leading-tight mb-5" style={{ letterSpacing: '-.03em' }}>
-              One practical guide in your inbox every month.
+              Practical ideas for better store operations.
             </h2>
             <p className="text-white/70 text-base max-w-md mb-8">
-              Short, plain-language steps to cut manual work, choose better tools or read your numbers with confidence. Free from The Green Project.
+              The free Guidelist brings retail store owners and chains in Nigeria one useful guide each month. Find clear steps to manage stock, understand sales and automate everyday work.
             </p>
             <SubscribeForm variant="band" />
           </div>
           <aside className="keep bg-white text-black rounded-2xl p-6 md:rotate-1 hover:rotate-0 transition-transform duration-300 border-t-8 border-[#f4b63f]" aria-label="Example of a Guidelist issue">
             <div className="flex justify-between items-baseline mb-2">
-              <h3 className="text-xl font-medium">This month’s Guidelist</h3>
-              <span className="text-sm text-black/50">5 min read</span>
+              <h3 className="text-xl font-medium">What you can explore</h3>
             </div>
             <ul className="list-none p-0 m-0">
               {SAMPLE_ISSUE.map((it) => (
@@ -32,7 +31,7 @@ export default function GuidelistBand() {
                 </li>
               ))}
             </ul>
-            <span className="inline-block mt-3 rounded-full px-3 py-1 text-sm text-black/60" style={{ background: 'rgba(0,0,0,.06)' }}>Sample issue</span>
+            <span className="inline-block mt-3 rounded-full px-3 py-1 text-sm text-black/60" style={{ background: 'rgba(0,0,0,.06)' }}>Example topics</span>
           </aside>
         </div>
       </div>

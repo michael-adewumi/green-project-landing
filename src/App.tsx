@@ -8,6 +8,7 @@ import Process from './components/Process'
 import GuidelistBand from './components/GuidelistBand'
 import { Contact, Footer } from './components/Contact'
 import SubscribeModal from './components/SubscribeModal'
+import Faq from './components/Faq'
 
 /** Shown when someone lands back on the site from the Brevo confirmation email (?confirmed=1). */
 function ConfirmedBanner() {
@@ -31,17 +32,18 @@ function ConfirmedBanner() {
 export default function App() {
   useReveal()
   return (
-    <div className="flex flex-col pg">
+    <div className="flex min-h-screen flex-col pg">
       <ConfirmedBanner />
-      <div className="h-screen flex flex-col overflow-hidden">
+      <div className="min-h-[100svh] flex flex-col">
         <Nav />
         <Hero />
       </div>
       <main>
+        <GuidelistBand />
         <About />
         <Services />
         <Process />
-        <GuidelistBand />
+        <Faq />
         <Contact />
       </main>
       <Footer />
